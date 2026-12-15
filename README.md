@@ -1,22 +1,16 @@
-# BellaLu · Tienda e inventario
+# BellaLu · Inventario y caja
 
-Aplicaciones web para **BellaLu**, un emprendimiento de velas decorativas artesanales en Neiva. Las dos están en uso.
+Sistema web para controlar el inventario de productos y la contabilidad de la caja de **BellaLu**, un emprendimiento de velas decorativas artesanales en Neiva. Acceso con usuario y contraseña; se puede instalar en el celular como app (PWA). En uso.
 
-| App | Para qué sirve | En línea |
-|---|---|---|
-| **Tienda** (`tienda/`) | El cliente elige sus velas, llena sus datos y envía el pedido por WhatsApp para que el negocio lo confirme. | [bellalu.web.app](https://bellalu.web.app) |
-| **Inventario** (`public/`) | Acceso con usuario para controlar el inventario de productos y la caja del negocio. Funciona como app instalable (PWA). | [bellalu-inventario.web.app](https://bellalu-inventario.web.app) |
+En línea: [bellalu-inventario.web.app](https://bellalu-inventario.web.app)
 
 ## Tecnologías
 - HTML, CSS y JavaScript sin frameworks
-- Firebase Authentication (inicio de sesión del inventario)
-- Cloud Firestore (productos, inventario y caja) con reglas de seguridad en `firestore.rules`
-- Firebase Hosting (dos sitios en el mismo proyecto)
-- Enlaces de WhatsApp para enviar los pedidos
+- Firebase Authentication (inicio de sesión)
+- Cloud Firestore con reglas de seguridad (`firestore.rules`)
+- Firebase Hosting
+- PWA (manifest e íconos instalables)
 
-## Publicar
-```bash
-firebase deploy
-```
+Tienda de pedidos del mismo negocio: [bellalu-pedidos](https://github.com/Gustavo-Perdomo320/bellalu-pedidos)
 
 Autor: Gustavo Andrés Perdomo Ninco
