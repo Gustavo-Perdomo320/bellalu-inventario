@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light only">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<title>BellaLu Velitas</title>
+<meta name="description" content="Pide tus velas BellaLu para el Día de las Velitas. Elige, envía tu pedido por WhatsApp y listo.">
+<meta property="og:title" content="BellaLu · Pide tus velitas">
+<meta property="og:description" content="Elige tus velas y envíanos el pedido por WhatsApp.">
+<meta property="og:image" content="https://bellalu.web.app/img/navidad.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<style>
+/* Misma paleta que BellaLu Inventario, solo modo claro */
+:root{
+  --bg:#ffffff;
+  --surface:#fff6f8;
+  --blush:#f7dde3;
+  --line:#f0dde2;
+  --accent:#d9828f;
+  --accent-ink:#b4606e;
+  --ink:#a3586a;
+  --muted:#c08592;
+  --on-accent:#ffffff;
+  --ok:#5e8f6e;  --ok-bg:#e6f2e9;
+  --bad:#c0475a; --bad-bg:#fbe3e7;
+  --wsp:#25a35a;
+  --shadow:0 10px 30px rgba(180,96,110,.14);
+  --f-display:"Fraunces",Georgia,"Times New Roman",serif;
+  --f-body:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+img{max-width:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:120px}
+.num{font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;text-wrap:balance;margin:0}
+.wrap{max-width:1040px;margin:0 auto}
+
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:0 16px}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:10px}
+.logo{height:50px;width:auto;display:block}
+.countdown{background:var(--blush);color:var(--accent-ink);border-radius:999px;padding:7px 13px;font-weight:500;font-size:13px;white-space:nowrap}
+
+.hero{padding:28px 0 6px;max-width:620px}
+.hero h1{font-size:34px;line-height:1.08}
+.hero p{margin:10px 0 0;color:var(--muted);font-size:16px}
+.pasos{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;padding:0;list-style:none;counter-reset:p}
+.pasos li{counter-increment:p;background:var(--surface);border-radius:999px;padding:6px 12px 6px 6px;font-size:13px;display:flex;align-items:center;gap:7px}
+.pasos li::before{content:counter(p);width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:12px}
+
+.sec-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:30px 0 12px;flex-wrap:wrap}
+.sec-title h2{font-size:23px}
+.sec-title .sub{color:var(--muted);font-size:13px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+@media (max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.card{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column;min-width:0;transition:border-color .15s,box-shadow .15s}
+.card.on{border-color:var(--accent);box-shadow:var(--shadow)}
+.card .pic{position:relative}
+.card img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:var(--blush)}
+.card .badge{position:absolute;top:10px;left:10px;background:var(--accent);color:var(--on-accent);font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px}
+.card .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:17px;line-height:1.2}
+.card .tipo{font-size:12px;color:var(--muted);margin-top:2px}
+.card .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;flex-wrap:wrap}
+.price{font-family:var(--f-display);font-size:20px}
+.add{border:1px solid var(--accent);background:var(--bg);color:var(--accent-ink);border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px}
+.add:hover{background:var(--accent);color:var(--on-accent)}
+@media (max-width:520px){.card .body{padding:10px 11px 12px}.card h3{font-size:15px}.price{font-size:17px}.add{padding:6px 12px}}
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--accent);border-radius:999px;overflow:hidden;background:var(--bg)}
+.stepper button{border:0;background:none;width:34px;height:34px;font-size:18px;color:var(--accent-ink)}
+.stepper span{min-width:24px;text-align:center;font-weight:700}
+
+/* barra del carrito */
+.cartbar{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+  background:linear-gradient(to top,var(--bg) 70%,rgba(255,255,255,0))}
+.cartbar button{width:100%;max-width:560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;border:0;border-radius:16px;
+  background:var(--accent);color:var(--on-accent);padding:14px 18px;font-weight:700;font-size:16px;box-shadow:var(--shadow)}
+.cartbar button:hover{background:var(--accent-ink)}
+.cartbar .n{background:rgba(255,255,255,.25);border-radius:999px;padding:2px 9px;font-size:13px;margin-right:8px}
+
+/* hoja del pedido */
+.overlay{position:fixed;inset:0;z-index:20;background:rgba(60,30,38,.35);display:flex;align-items:center;justify-content:center;padding:16px}
+.sheet{background:var(--bg);border-radius:22px;width:100%;max-width:620px;max-height:calc(100% - 8px);display:flex;flex-direction:column;box-shadow:var(--shadow)}
+@media (max-width:760px){
+  .overlay{align-items:flex-end;padding:0}
+  .sheet{border-radius:22px 22px 0 0;max-height:calc(100% - env(safe-area-inset-top,0px) - 20px);max-width:none}
+}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line)}
+.sheet-head h2{font-size:21px}
+.x{border:0;background:var(--surface);border-radius:50%;width:34px;height:34px;font-size:18px;color:var(--muted);flex:none}
+.sheet-body{overflow-y:auto;padding:16px 20px;display:flex;flex-direction:column;gap:16px}
+.sheet-foot{padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.f{display:flex;flex-direction:column;gap:5px;min-width:0}
+.f label,.flabel{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.f input,.f textarea{border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--bg);width:100%;font-size:16px}
+.f input:focus,.f textarea:focus{border-color:var(--accent);outline:none}
+.f input.err,.f textarea.err{border-color:var(--bad);background:var(--bad-bg)}
+.f .hint{font-size:12px;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:480px){.two{grid-template-columns:1fr}}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:11px 12px;text-align:left;display:flex;flex-direction:column;gap:2px}
+.opt b{font-weight:700;font-size:15px}
+.opt small{color:var(--muted);font-size:12px}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--surface);box-shadow:inset 0 0 0 1px var(--accent)}
+.opt[aria-pressed="true"] b{color:var(--accent-ink)}
+.box{border:1px dashed var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:12px}
+.items{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item img{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none;background:var(--blush)}
+.item .nm{flex:1;min-width:0;font-size:14px;font-weight:500}
+.item .nm small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+.item .stepper{border-color:var(--line)}
+.item .stepper button{width:30px;height:30px}
+.sum{background:var(--surface);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:baseline}
+.sum .t{font-family:var(--f-display);font-size:22px}
+.sum .note{grid-column:1/-1;font-size:12px;color:var(--muted)}
+.send{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:14px;background:var(--wsp);color:#fff;padding:14px 18px;font-weight:700;font-size:16px}
+.send:hover{filter:brightness(.95)}
+.send:disabled{opacity:.6;cursor:default}
+.send svg{width:22px;height:22px}
+.legal{font-size:12px;color:var(--muted);text-align:center;margin:8px 0 0}
+.btn{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:11px 16px;font-weight:500}
+.btn:hover{border-color:var(--accent)}
+
+.done{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;padding:28px 20px calc(24px + env(safe-area-inset-bottom,0px))}
+.done .ico{width:64px;height:64px;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:flex;align-items:center;justify-content:center}
+.done .ico svg{width:32px;height:32px}
+.done p{margin:0;color:var(--muted);max-width:400px}
+.done .code{font-family:var(--f-display);font-size:20px;color:var(--ink)}
+
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-align:center}
+footer a{color:var(--accent-ink)}
+.redes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.red{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:9px 16px;text-decoration:none;font-weight:500;color:var(--accent-ink)}
+.red:hover{border-color:var(--accent);background:var(--surface)}
+.red svg,.ig svg{width:18px;height:18px;flex:none}
+.ig{display:inline-flex;align-items:center;gap:7px;margin-top:14px;color:var(--accent-ink);font-weight:500;text-decoration:none}
+.ig:hover{text-decoration:underline}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;max-width:calc(100% - 32px)}
+@media (prefers-reduced-motion:no-preference){.sheet{animation:up .22s ease-out}@keyframes up{from{transform:translateY(16px);opacity:.6}}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <img class="logo" src="img/logo.png" alt="BellaLu">
+    <div class="countdown" id="countdown"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Velitas hechas con amor para el 7 de diciembre</h1>
+    <p>Elige tus velas, dinos cómo quieres recibirlas y envíanos el pedido por WhatsApp. Nosotros te confirmamos.</p>
+    <ol class="pasos"><li>Elige tus velas</li><li>Llena tus datos</li><li>Envía el mensaje</li></ol>
+    <a class="ig" href="https://www.instagram.com/bellalucandles" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Mira más diseños en Instagram @bellalucandles</a>
+  </section>
+  <div id="catalogo"></div>
+  <footer>
+    <div class="redes">
+      <a class="red" href="https://www.instagram.com/bellalucandles" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@bellalucandles</a>
+      <a class="red" href="https://api.whatsapp.com/send?phone=573163056859" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>WhatsApp</a>
+    </div>
+    BellaLu · Velas artesanales
+  </footer>
+</main>
+
+<div class="cartbar" id="cartbar" hidden><button data-act="abrir"><span><span class="n num" id="cartN"></span>Ver mi pedido</span><span class="num" id="cartT"></span></button></div>
+<div id="sheetRoot"></div>
+<div id="toastRoot"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, doc, getDoc, setDoc, collection } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-lite.js";
+
+const WHATSAPP = '573163056859';
+/* Productos que no se ofrecen en la tienda aunque sigan en el inventario (para venderlos en persona) */
+const OCULTOS_EN_TIENDA = ['navidad', 'navidad-dorada'];
+
+/* Catálogo de respaldo: se usa si no se puede leer el catálogo publicado desde el inventario */
+let PRODUCTOS = [
+  ['pesebre-de-luz','Pesebre de Luz','kit',35000,0],
+  ['navidad','Navidad','kit',20000,1], ['navidad-dorada','Navidad Dorada','kit',20000,2], ['munequitos','Muñequitos','kit',20000,3],
+  ['pesebre-navideno','Pesebre Navideño','kit',20000,4], ['virgencitas','Virgencitas','kit',20000,5],
+  ['sagrada-familia','Sagrada Familia','individual',14000,11], ['virgencita','Virgencita','individual',9000,12],
+  ['arbol-estrella','Árbol Estrella','individual',10000,13], ['arbol-guirnalda','Árbol Guirnalda','individual',7000,14], ['arbol-nevado','Árbol Nevado','individual',8000,15],
+  ['copo-de-nieve','Copo de Nieve','individual',7000,16], ['pina-nevada','Piña Nevada','individual',10000,17], ['reno-dulce','Reno Dulce','individual',10000,18],
+].map(([id, nombre, tipo, precio, orden]) => ({id, nombre, tipo, precio, orden}));
+
+const S = {
+  carrito: {},
+  cliente: '', telefono: '', entrega: 'domicilio', direccion: '', barrio: '', ciudad: '', indicaciones: '', paraFecha: '', pago: '', notas: '',
+};
+try { Object.assign(S, JSON.parse(localStorage.getItem('bl-tienda') || '{}')); } catch (e) {}
+const guardarLocal = () => { try { localStorage.setItem('bl-tienda', JSON.stringify(S)); } catch (e) {} };
+
+/* ---------- utilidades ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => '$' + Math.round(n || 0).toLocaleString('es-CO');
+const hoy = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };
+const fechaLarga = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d).toLocaleDateString('es-CO', {weekday:'long', day:'numeric', month:'long'}); };
+function toast(msg){ const r = $('#toastRoot'); r.innerHTML = `<div class="toast" role="status">${esc(msg)}</div>`; clearTimeout(toast.t); toast.t = setTimeout(() => r.innerHTML = '', 2800); }
+const imgDe = p => 'img/' + p.id + '.jpg?v=2';
+const prodById = id => PRODUCTOS.find(p => p.id === id);
+const enVenta = p => p && p.activo !== false && p.precio > 0 && !OCULTOS_EN_TIENDA.includes(p.id);
+const disponibles = () => PRODUCTOS.filter(enVenta).sort((a,b) => (a.orden ?? 99) - (b.orden ?? 99) || a.nombre.localeCompare(b.nombre));
+
+function lineas(){
+  return Object.entries(S.carrito).map(([id, cant]) => ({p: prodById(id), cant})).filter(l => enVenta(l.p) && l.cant > 0);
+}
+function totales(){
+  const ls = lineas();
+  return {ls, unidades: ls.reduce((a,l) => a + l.cant, 0), total: ls.reduce((a,l) => a + l.cant * l.p.precio, 0)};
+}
+function diasVelitas(){ const t = new Date(); t.setHours(0,0,0,0); let d = new Date(t.getFullYear(), 11, 7); if (d < t) d = new Date(t.getFullYear()+1, 11, 7); return Math.round((d - t) / 864e5); }
+
+/* ---------- catálogo ---------- */
+function controlCant(id, cant){
+  return cant
+    ? `<div class="stepper"><button data-act="cant" data-id="${esc(id)}" data-d="-1" aria-label="Quitar uno">−</button><span class="num">${cant}</span><button data-act="cant" data-id="${esc(id)}" data-d="1" aria-label="Agregar uno">+</button></div>`
+    : `<button class="add" data-act="cant" data-id="${esc(id)}" data-d="1">Agregar</button>`;
+}
+function renderCatalogo(){
+  const ps = disponibles();
+  const card = p => {
+    const cant = S.carrito[p.id] || 0;
+    return `<article class="card ${cant ? 'on' : ''}">
+      <div class="pic"><img src="${imgDe(p)}" alt="${esc(p.nombre)}" loading="lazy" onerror="this.removeAttribute('src')">${cant ? `<span class="badge num">${cant} en tu pedido</span>` : ''}</div>
+      <div class="body"><div><h3>${esc(p.nombre)}</h3><div class="tipo">${p.tipo === 'kit' ? 'Caja de velitas' : 'Vela individual'}</div></div>
+        <div class="foot"><span class="price num">${fmt(p.precio)}</span>${controlCant(p.id, cant)}</div></div>
+    </article>`;
+  };
+  const kits = ps.filter(p => p.tipo === 'kit'), ind = ps.filter(p => p.tipo !== 'kit');
+  $('#catalogo').innerHTML =
+    (kits.length ? `<div class="sec-title"><h2>Cajas de velitas</h2><span class="sub">listas para regalar</span></div><div class="grid">${kits.map(card).join('')}</div>` : '') +
+    (ind.length ? `<div class="sec-title"><h2>Velas individuales</h2><span class="sub">para completar tu pesebre o tu mesa</span></div><div class="grid">${ind.map(card).join('')}</div>` : '');
+  const t = totales();
+  $('#cartbar').hidden = !t.unidades;
+  $('#cartN').textContent = t.unidades;
+  $('#cartT').textContent = fmt(t.total);
+  const d = diasVelitas();
+  $('#countdown').textContent = d === 0 ? '¡Hoy es el Día de las Velitas!' : `Faltan ${d} ${d === 1 ? 'día' : 'días'} para el 7 de dic.`;
+}
+
+/* ---------- hoja del pedido ---------- */
+const campo = (id, k, label, attrs = '') => `<div class="f"><label for="${id}">${label}</label><input id="${id}" data-k="${k}" value="${esc(S[k])}" ${attrs}></div>`;
+function abrirPedido(){
+  $('#sheetRoot').innerHTML = `<div class="overlay" data-act="cerrar-fondo"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t">
+    <div class="sheet-head"><h2 id="sh-t">Tu pedido</h2><button class="x" data-act="cerrar" aria-label="Cerrar">×</button></div>
+    <div class="sheet-body">
+      <div class="f"><span class="flabel">Productos</span><div class="items" id="o-items"></div></div>
+      <div class="sum num" id="o-sum"></div>
+      <div class="two">
+        ${campo('o-nombre', 'cliente', 'Tu nombre', 'autocomplete="name" placeholder="Nombre y apellido"')}
+        ${campo('o-tel', 'telefono', 'Tu celular', 'type="tel" inputmode="tel" autocomplete="tel" placeholder="300 123 4567"')}
+      </div>
+      <div class="f"><span class="flabel">¿Cómo lo quieres recibir?</span>
+        <div class="opts" role="group" aria-label="Forma de entrega">
+          <button class="opt" data-act="entrega" data-v="domicilio"><b>Domicilio</b><small>Te lo llevamos</small></button>
+          <button class="opt" data-act="entrega" data-v="recoger"><b>Lo recojo</b><small>Acordamos el lugar por WhatsApp</small></button>
+        </div></div>
+      <div class="box" id="o-envio">
+        ${campo('o-dir', 'direccion', 'Dirección', 'autocomplete="street-address" placeholder="Calle 10 # 20-30, apto 401"')}
+        <div class="two">
+          ${campo('o-barrio', 'barrio', 'Barrio', 'placeholder="Barrio"')}
+          ${campo('o-ciudad', 'ciudad', 'Ciudad o municipio', 'autocomplete="address-level2" placeholder="Ciudad"')}
+        </div>
+        ${campo('o-ind', 'indicaciones', 'Indicaciones (opcional)', 'placeholder="Casa esquinera, portería, a quién se entrega…"')}
+        <span class="hint" style="font-size:12px;color:var(--muted)">El valor del domicilio te lo confirmamos por WhatsApp según tu dirección.</span>
+      </div>
+      <div class="f"><label for="o-fecha">¿Para cuándo lo necesitas? (opcional)</label><input id="o-fecha" data-k="paraFecha" type="date" min="${hoy()}" value="${esc(S.paraFecha)}"></div>
+      <div class="f"><span class="flabel">¿Cómo vas a pagar?</span>
+        <div class="opts" role="group" aria-label="Forma de pago" id="o-pago">
+          <button class="opt" data-act="pago" data-v="efectivo"><b>Efectivo</b><small>Pagas al recibir</small></button>
+          <button class="opt" data-act="pago" data-v="transferencia"><b>Transferencia</b><small>Te enviamos los datos por WhatsApp</small></button>
+        </div></div>
+      <div class="f"><label for="o-notas">Algo más que debamos saber (opcional)</label><textarea id="o-notas" data-k="notas" rows="2" placeholder="Un mensaje para la tarjeta, colores, hora de entrega…">${esc(S.notas)}</textarea></div>
+    </div>
+    <div class="sheet-foot">
+      <button class="send" data-act="enviar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>Enviar pedido por WhatsApp</button>
+      <p class="legal">Se abrirá WhatsApp con tu pedido escrito. Solo tienes que tocar enviar.</p>
+    </div>
+  </div></div>`;
+  pintarPedido();
+}
+function pintarPedido(){
+  const t = totales();
+  $('#o-items').innerHTML = t.ls.map(({p, cant}) => `<div class="item"><img src="${imgDe(p)}" alt="">
+      <div class="nm">${esc(p.nombre)}<small class="num">${fmt(p.precio)} c/u · ${fmt(p.precio * cant)}</small></div>
+      <div class="stepper"><button data-act="cant" data-id="${esc(p.id)}" data-d="-1" aria-label="Quitar uno">−</button><span class="num">${cant}</span><button data-act="cant" data-id="${esc(p.id)}" data-d="1" aria-label="Agregar uno">+</button></div>
+    </div>`).join('') || '<div class="item" style="color:var(--muted)">Tu pedido está vacío. Cierra esta ventana y elige tus velas.</div>';
+  $('#o-sum').innerHTML = `<span>Productos (${t.unidades})</span><span>${fmt(t.total)}</span><span>Total</span><span class="t">${fmt(t.total)}</span>
+    ${S.entrega === 'domicilio' ? '<span class="note">+ domicilio, que te confirmamos por WhatsApp</span>' : ''}`;
+  document.querySelectorAll('[data-act="entrega"]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === S.entrega));
+  document.querySelectorAll('[data-act="pago"]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === S.pago));
+  $('#o-envio').hidden = S.entrega !== 'domicilio';
+}
+function cerrar(){ $('#sheetRoot').innerHTML = ''; }
+
+/* ---------- enviar ---------- */
+function validar(){
+  const falta = [];
+  const req = [['o-nombre','cliente','tu nombre'], ['o-tel','telefono','tu celular']];
+  if (S.entrega === 'domicilio') req.push(['o-dir','direccion','la dirección'], ['o-barrio','barrio','el barrio'], ['o-ciudad','ciudad','la ciudad']);
+  document.querySelectorAll('.err').forEach(e => e.classList.remove('err'));
+  for (const [id, k, txt] of req) if (!String(S[k]).trim()){ falta.push(txt); $('#' + id).classList.add('err'); }
+  if (S.telefono.trim() && S.telefono.replace(/\D/g, '').length < 7){ falta.push('un celular válido'); $('#o-tel').classList.add('err'); }
+  if (!S.pago) falta.push('cómo vas a pagar');
+  return falta;
+}
+const SALUDO = '¡Hola! Acabo de hacer un pedido en BellaLu 🕯️💗';
+/* Mensaje completo: solo se usa si el pedido no se pudo guardar en el inventario, para no perderlo */
+function mensaje(codigo, t){
+  const L = [];
+  L.push(SALUDO);
+  L.push(`Mi nombre es ${S.cliente.trim()}.`, '');
+  L.push(`*Pedido #${codigo}*`);
+  for (const {p, cant} of t.ls) L.push(`• ${cant} × ${p.nombre} — ${fmt(p.precio * cant)}`);
+  L.push(`*Total: ${fmt(t.total)}*${S.entrega === 'domicilio' ? ' + domicilio' : ''}`, '');
+  if (S.entrega === 'domicilio'){
+    L.push(`*Domicilio:*`, `${S.direccion.trim()}, barrio ${S.barrio.trim()}, ${S.ciudad.trim()}`);
+    if (S.indicaciones.trim()) L.push(`Indicaciones: ${S.indicaciones.trim()}`);
+  } else L.push(`*Lo recojo* (acordamos el lugar)`);
+  if (S.paraFecha) L.push(`Lo necesito para el ${fechaLarga(S.paraFecha)}`);
+  L.push(`*Pago:* ${S.pago === 'transferencia' ? 'Transferencia' : 'Efectivo'}`);
+  L.push(`*Celular:* ${S.telefono.trim()}`);
+  if (S.notas.trim()) L.push('', `Nota: ${S.notas.trim()}`);
+  return L.join('\n');
+}
+function notasAdmin(){
+  const L = [];
+  if (S.entrega === 'domicilio'){
+    L.push(`Domicilio: ${S.direccion.trim()}, barrio ${S.barrio.trim()}, ${S.ciudad.trim()}`);
+    if (S.indicaciones.trim()) L.push(`Indicaciones: ${S.indicaciones.trim()}`);
+  } else L.push('Lo recoge');
+  if (S.notas.trim()) L.push(`Nota del cliente: ${S.notas.trim()}`);
+  return L.join('\n');
+}
+async function enviar(btn){
+  const t = totales();
+  if (!t.unidades) return toast('Agrega al menos una vela a tu pedido.');
+  const falta = validar();
+  if (falta.length) return toast('Falta ' + falta.join(', ') + '.');
+  btn.disabled = true; btn.lastChild.textContent = 'Enviando…';
+  const ref = doc(collection(db, 'pedidos'));
+  const codigo = ref.id.slice(0, 5).toUpperCase();
+  const ahora = new Date().toISOString();
+  const pedido = {
+    cliente: S.cliente.trim().slice(0, 80), telefono: S.telefono.trim().slice(0, 30), referido: '',
+    items: t.ls.map(({p, cant}) => ({pid: p.id, nombre: p.nombre, cant, precio: p.precio})),
+    descuento: 0, pagos: [], entrega: 'pendiente', paraFecha: S.paraFecha || '', notas: notasAdmin().slice(0, 1500),
+    fecha: ahora, actualizado: ahora, por: '',
+    origen: 'web', codigo, metodoPago: S.pago,
+    envio: {tipo: S.entrega, direccion: S.entrega === 'domicilio' ? S.direccion.trim().slice(0, 200) : '', barrio: S.entrega === 'domicilio' ? S.barrio.trim().slice(0, 100) : '',
+      ciudad: S.entrega === 'domicilio' ? S.ciudad.trim().slice(0, 100) : '', indicaciones: S.entrega === 'domicilio' ? S.indicaciones.trim().slice(0, 300) : ''},
+  };
+  /* Se guarda en el inventario; si falla (sin señal), el mensaje de WhatsApp lleva todo el pedido */
+  let guardado = true;
+  try { await Promise.race([setDoc(ref, pedido), new Promise((_, no) => setTimeout(() => no(new Error('tiempo')), 9000))]); }
+  catch (e) { console.error('BellaLu:', e); guardado = false; }
+  const url = `https://api.whatsapp.com/send?phone=${WHATSAPP}&text=${encodeURIComponent(guardado ? `${SALUDO}\nMi nombre es ${S.cliente.trim()}.` : mensaje(codigo, t))}`;
+  const nombre = S.cliente.trim().split(/\s+/)[0];
+  S.carrito = {}; S.notas = ''; S.paraFecha = ''; guardarLocal(); renderCatalogo();
+  $('#sheetRoot').innerHTML = `<div class="overlay"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ok-t"><div class="done">
+    <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h2 id="ok-t">¡Gracias, ${esc(nombre)}!</h2>
+    <div class="code num">Pedido #${codigo}</div>
+    <p>Te abrimos WhatsApp con tu pedido. <b>Toca enviar</b> para que nos llegue.</p>
+    <p style="color:var(--ink);font-weight:500">En un momento te confirmamos ☺️${pedido.metodoPago === 'transferencia' ? '<br><span style="color:var(--muted);font-weight:400">y te pasamos los datos para la transferencia.</span>' : ''}</p>
+    <a class="send" href="${esc(url)}" target="_blank" rel="noopener" style="text-decoration:none;max-width:360px">Abrir WhatsApp otra vez</a>
+    <button class="btn" data-act="cerrar">Volver al catálogo</button>
+  </div></div></div>`;
+  location.href = url;
+}
+
+/* ---------- eventos ---------- */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el) return;
+  const a = el.dataset.act;
+  if (a === 'cerrar-fondo' && e.target !== el) return;
+  switch (a){
+    case 'abrir': abrirPedido(); break;
+    case 'cerrar': case 'cerrar-fondo': cerrar(); break;
+    case 'cant': {
+      const id = el.dataset.id; const n = Math.max(0, Math.min(99, (S.carrito[id] || 0) + +el.dataset.d));
+      if (n) S.carrito[id] = n; else delete S.carrito[id];
+      guardarLocal(); renderCatalogo();
+      if ($('#o-items')){ if (totales().unidades) pintarPedido(); else cerrar(); }
+      break; }
+    case 'entrega': S.entrega = el.dataset.v; guardarLocal(); pintarPedido(); break;
+    case 'pago': S.pago = el.dataset.v; guardarLocal(); pintarPedido(); break;
+    case 'enviar': enviar(el); break;
+  }
+});
+document.addEventListener('input', e => {
+  const k = e.target.dataset.k; if (!k) return;
+  S[k] = e.target.value; e.target.classList.remove('err'); guardarLocal();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#sheetRoot').innerHTML) cerrar(); });
+
+/* ---------- base de datos ---------- */
+const app = initializeApp({
+  apiKey: "AIzaSyAsj0lBt_Lqu5RQoFjymFfV73v4SY0ukZw",
+  authDomain: "bellalu-inventario.firebaseapp.com",
+  projectId: "bellalu-inventario",
+  storageBucket: "bellalu-inventario.firebasestorage.app",
+  messagingSenderId: "16767945493",
+  appId: "1:16767945493:web:abd11726e562bfb3feb71c",
+});
+const db = getFirestore(app);
+
+renderCatalogo();
+/* Precios y productos en venta los publica el inventario cada vez que se abre */
+getDoc(doc(db, 'catalogo', 'publico')).then(s => {
+  const items = s.exists() ? s.data().items : null;
+  if (Array.isArray(items) && items.length){ PRODUCTOS = items; renderCatalogo(); }
+}).catch(e => console.error('BellaLu:', e));
+</script>
+</body>
+</html>

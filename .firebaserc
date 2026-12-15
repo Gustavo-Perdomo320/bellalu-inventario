@@ -1,0 +1,4 @@
+{
+  "projects": { "default": "bellalu-inventario" },
+  "targets": { "bellalu-inventario": { "hosting": { "admin": ["bellalu-inventario"], "tienda": ["bellalu"] } } }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "BellaLu Inventario",
+  "short_name": "BellaLu",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "img/icono-bellalu-v3.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "img/icono-bellalu-192-v3.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icono-bellalu-512-v3.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
